@@ -129,6 +129,47 @@ p{max-width:64ch}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,
 </div></section>
 
 <style>
+.loc{background:#0d2b45;color:#fff}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:26px 0 30px}
+.lg div{border-top:3px solid var(--sun);padding-top:12px}
+.lg b{display:block;font:900 clamp(34px,4.4vw,52px)/1 Archivo,sans-serif}
+.lg span{display:block;margin-top:6px;font-size:15px;opacity:.9}
+.pm{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 8.5em;gap:12px;align-items:center;font-weight:600;margin-bottom:10px}
+.pm .tr{display:flex;height:22px;border-radius:5px;overflow:hidden}
+.pm .a{background:var(--lim)}.pm .d{background:var(--cor)}
+.pm .n{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.k2{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:4px 0 16px}.k2 i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.loc h3{font:800 22px Archivo,sans-serif;margin:0 0 6px}
+@media(max-width:520px){.pm{grid-template-columns:minmax(0,1fr) 8.5em}.pm .tr{grid-column:1/-1;order:3}}
+</style>
+<section class="band loc"><div class="in">
+ <p class="k">Lines of code</p>
+ <h2>Everyday work, without the giant commits</h2>
+ <p>These counts leave out the 39 commits that each changed more than 1,000 lines: library and module upgrades, initial commits, whole-module removals and big rewrites. Together those were 143,697 lines, more than everything else combined, and they would drown out the steady work. The same rule is applied to the year before.</p>
+ <div class="lg">
+  <div><b>+57,266</b><span>lines added <em style="font-style:normal;opacity:.75">(43,213 the year before)</em></span></div>
+  <div><b>−22,736</b><span>lines removed <em style="font-style:normal;opacity:.75">(36,772 the year before)</em></span></div>
+  <div><b>5</b><span>lines in the median commit</span></div>
+  <div><b>933</b><span>commits changed two lines or fewer, about a third of the year</span></div>
+ </div>
+ <div class="two" style="align-items:start">
+  <div>
+   <h3>Community contributors</h3>
+   <p style="font-size:15px;margin:0 0 12px;opacity:.9">47 people outside the Technology team wrote 152 commits: 3,142 lines added and 791 removed. Most of it is per-wiki configuration in mw-config, the changes their own wikis asked for.</p>
+   <div class="k2"><span><i style="background:var(--lim)"></i>added</span><span><i style="background:var(--cor)"></i>removed</span></div>
+   <div id="pv"></div>
+   <p style="font-size:15px;opacity:.9;margin-top:14px">Honoka55's 19 commits included the UserProfileV2 profile-field settings and their messages. Luka Simić added gallery options to ManageWiki and a CodeMirror toggle.</p>
+  </div>
+  <div>
+   <h3>Everyone</h3>
+   <div class="k2"><span><i style="background:var(--lim)"></i>added</span><span><i style="background:var(--cor)"></i>removed</span></div>
+   <div id="pm"></div>
+   <p style="font-size:15px;opacity:.9;margin-top:14px">WWR and MacFan4000 both removed more lines than they added.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
 .rep{background:var(--bg);color:var(--ink)}
 .rep .row .bar{background:var(--ind)}
 :root[data-theme=dark] .rep .row .bar{background:var(--sun)}
@@ -220,6 +261,7 @@ p{max-width:64ch}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,
   <li>Full git history of all 52 public repos under github.com/miraheze. The Wrapped year runs 1 December 2025 to 30 November 2026; comparisons use 1 December 2024 to 30 November 2025. Merge commits excluded; dates are author dates.</li>
   <li>Some repos are forks of outside projects (opensearch-sudachi, opensearch-analysis-stconvert, DataMaps, LdapAuthentication, jobrunner-service, YouTube, JavascriptSlideshow, MachineTranslation). In those, only commits by people who also commit to Miraheze's own repos are counted, so upstream authors don't show up as Miraheze contributors.</li>
     <li>People with several names or emails were merged when they shared an email, a name or a GitHub user ID (CosmicAlpha includes Universal-Omega; WWR includes YTFGolf and Jenny; waki285 includes suzu-test).</li>
+  <li>Lines of code count lines added and removed in human commits. Lock files, vendor and node_modules folders, minified files, certificates, images and non-English translation files are left out, as are the -deploy repos, which bundle third-party code. Commits that changed more than 1,000 lines in total are left out of every line count, in both years.</li>
   <li>"First contributor" means a first commit in any of these repos during the Wrapped year.</li>
   <li>Pull request, issue and review counts are missing. The GitHub API wasn't reachable from this environment, so only what's in git history is shown.</li>
   <li>Repos scanned: <span id="rl"></span>.</li>
@@ -240,6 +282,9 @@ bars('top',[['CosmicAlpha',1644],['paladox',310],['SomeRandomDeveloper',119],['P
 bars('nt',[['Conscience93',32,'new'],['Honoka55',19,'new'],['whostacking',10],['Aeywoo',8],['Luka Simić',8],['PrabhasXD',5],['ccxtwf',4,'new'],['Vũ Minh Nguyên',4]]);
 bars('rep',[['puppet',938,804],['mw-config',518,576],['TSPortal',164,5],['mediawiki-repos',127,81],['MirahezeMagic',122,109],['RequestImport',105,40],['ssl',86,861],['ManageWiki',74,222],['dns',65,281],['CreateWiki',50,163]],{rep:1});
 bars('bt',[['WikiTideBot',1436],['translatewiki.net',430],['dependabot',403],['renovate',218]],{norank:1});
+const pmr=(id,data)=>{const t=Math.max(...data.map(d=>d[1]+d[2]));document.getElementById(id).innerHTML=data.map(d=>`<div class="pm"><span>${esc(d[0])}</span><span class="tr" style="width:${Math.max(3,(d[1]+d[2])/t*100)}%"><i class="a" style="flex:${d[1]}"></i><i class="d" style="flex:${d[2]}"></i></span><span class="n">+${d[1].toLocaleString()} / −${d[2].toLocaleString()}</span></div>`).join('')};
+pmr('pm',[['CosmicAlpha',38662,15160],['Peter Li',6324,1152],['paladox',2532,1566],['SomeRandomDeveloper',2001,1502],['WWR',540,1017],['Reception123',1367,157],['Skye',746,254],['waki285',701,133]]);
+pmr('pv',[['Aeywoo',526,384],['Honoka55',665,31],['whostacking',287,60],['Luka Simić',209,77],['Vũ Minh Nguyên',220,24],['Conscience93',189,8],['Doug Mehus',103,70],['PrabhasXD',116,30]]);
 const nb=[['16 Jan','Ng Yik Phang','DiscordNotifications'],['23 Jan','WWR','mw-config'],['17 Feb','Mooncloud','mw-config'],['27 Feb','Honoka55','puppet'],['3 Mar','TheAstorPastor','mw-config'],['4 Mar','~mw~','ssl'],['9 Mar','celeranis','mw-config'],['28 Mar','HenryRifles','mw-config'],['31 Mar','Conscience93','mw-config'],['4 Apr','时舟','DataMaps'],['12 Apr','KK2-5','mw-config'],['23 Apr','IPutMyPCInTheFridge','mw-config'],['3 May','WolFoXJotei','ssl'],['6 May','tbodt','mw-config'],['18 May','chemerone','mw-config'],['21 May','nukesme','mw-config'],['22 Jun','kai','mw-config'],['6 Jul','frm5993','mw-config'],['7 Aug','slyhi','mw-config'],['15 Sep','joakim','mw-config'],['15 Sep','ccxtwf','mw-config'],['16 Sep','铁桶','mw-config'],['20 Sep','Zippybonzo','ManageWiki'],['11 Oct','TOBI6HANA','mw-config'],['16 Oct','SaraTheSwift','MirahezeMagic'],['29 Oct','ParasailNumerous','MirahezeMagic'],['29 Oct','Max','mw-config'],['25 Nov','Yaron Koren','RottenLinks'],['29 Nov','puckermann','mw-config']];
 document.getElementById('tl').innerHTML=nb.map(d=>`<li><time>${esc(d[0])}</time><span>${esc(d[1])}<small>${esc(d[2])}</small></span></li>`).join('');
 const col=(id,v,lab)=>{const t=Math.max(...v);document.getElementById(id).innerHTML=v.map((x,i)=>`<div><i style="height:${Math.max(2,x/t*90)}px" title="${x}"></i>${lab[i]}</div>`).join('')};
